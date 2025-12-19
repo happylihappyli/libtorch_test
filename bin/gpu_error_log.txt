@@ -1,0 +1,22 @@
+[1766051119] === GPU测试程序启动 ===
+[1766051119] 输出测试 - 程序启动
+[1766051119] CUDA Runtime版本: 12.6
+[1766051119] GPU数量: 1
+[1766051119] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766051119] 创建CUDA张量
+[1766051119] 检查LibTorch CUDA
+[1766051119] LibTorch CUDA可用: 否
+[1766051119] LibTorch CUDA不可用，尝试手动初始化
+[1766051119] 手动初始化后LibTorch CUDA可用: 否
+[1766051119] 测试完成
+[1766051764] === GPU测试程序启动 ===
+[1766051764] 输出测试 - 程序启动
+[1766051764] CUDA Runtime版本: 12.6
+[1766051764] GPU数量: 1
+[1766051764] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766051764] 创建CUDA张量
+[1766051764] 检查LibTorch CUDA
+[1766051764] LibTorch CUDA可用: 否
+[1766051764] LibTorch CUDA不可用，尝试手动初始化
+[1766051764] 手动初始化后LibTorch CUDA可用: 否
+[1766051764] 测试完成

@@ -1,0 +1,165 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+SConscript - 编译指定源文件
+"""
+
+import os
+import sys
+import time
+from datetime import datetime
+
+# 获取命令行参数
+if len(sys.argv) < 2:
+    print("错误: 未指定源文件")
+    Exit(1)
+    
+source_file = sys.argv[1]
+target_name = os.path.splitext(os.path.basename(source_file))[0] + ".exe"
+
+# 显示开始编译时间
+print(f"=== 直接编译开始: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
+
+# 检查源文件是否存在
+if not os.path.exists(source_file):
+    print(f"错误: 源文件不存在: {source_file}")
+    Exit(1)
+
+# 路径配置
+libtorch_path = "D:/Code/libtorch-win-shared-with-deps-2.8.0+cu126/libtorch"
+libtorch_include = os.path.join(libtorch_path, "include/torch/csrc/api/include")
+libtorch_root_include = os.path.join(libtorch_path, "include")
+libtorch_lib = os.path.join(libtorch_path, "lib")
+
+cuda_path = "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6"
+cuda_include = os.path.join(cuda_path, "include")
+cuda_lib = os.path.join(cuda_path, "lib/x64")
+
+# 确保路径使用正斜杠
+libtorch_include = libtorch_include.replace("\\", "/")
+libtorch_root_include = libtorch_root_include.replace("\\", "/")
+libtorch_lib = libtorch_lib.replace("\\", "/")
+cuda_include = cuda_include.replace("\\", "/")
+cuda_lib = cuda_lib.replace("\\", "/")
+
+print(f"源文件: {source_file}")
+print(f"目标文件: {target_name}")
+print(f"LibTorch包含路径: {libtorch_include}")
+print(f"LibTorch根包含路径: {libtorch_root_include}")
+print(f"LibTorch库路径: {libtorch_lib}")
+print(f"CUDA包含路径: {cuda_include}")
+print(f"CUDA库路径: {cuda_lib}")
+
+# Clang编译器路径 - 使用正斜杠
+clang_path = "C:/Program Files/LLVM/bin".replace("\\", "/")
+clang_cxx = os.path.join(clang_path, "clang++.exe").replace("\\", "/")
+clang_cc = os.path.join(clang_path, "clang.exe").replace("\\", "/")
+
+print(f"使用C++编译器: {clang_cxx}")
+
+# 创建输出目录
+base_dir = os.getcwd()
+obj_dir = os.path.join(base_dir, "obj")
+bin_dir = os.path.join(base_dir, "bin")
+os.makedirs(obj_dir, exist_ok=True)
+os.makedirs(bin_dir, exist_ok=True)
+
+# 设置对象文件和可执行文件路径
+obj_file = os.path.join(obj_dir, target_name.replace('.exe', '.o'))
+target_exe = os.path.join(bin_dir, target_name)
+
+# 构建编译命令
+compile_cmd = f'"{clang_cxx}" -c "{source_file}" -std=c++23 -O2 -Wall -Wextra -fcolor-diagnostics -finput-charset=UTF-8 -fexec-charset=UTF-8'
+compile_cmd += f' -I"{libtorch_include}" -I"{libtorch_root_include}"'
+compile_cmd += f' -I"{cuda_include}"'
+compile_cmd += f' -DTORCH_VERSION_MAJOR=2 -DTORCH_VERSION_MINOR=1 -DTORCH_VERSION_PATCH=0'
+compile_cmd += f' -o "{obj_file}"'
+
+print(f"编译命令: {compile_cmd}")
+
+# 执行编译
+print("开始编译...")
+import subprocess
+try:
+    result = subprocess.run(compile_cmd, shell=True, check=True, capture_output=True, text=True, encoding='utf-8', errors='ignore')
+    print("编译成功!")
+    print(result.stdout)
+except subprocess.CalledProcessError as e:
+    print(f"编译失败: {e.returncode}")
+    print(e.stdout)
+    print(e.stderr)
+    Exit(1)
+
+# 构建链接命令
+link_cmd = f'"{clang_cxx}" "{obj_file}" -o "{target_exe}"'
+link_cmd += f' "{libtorch_lib}/torch.lib" "{libtorch_lib}/torch_cpu.lib" "{libtorch_lib}/torch_cuda.lib"'
+link_cmd += f' "{libtorch_lib}/c10.lib" "{libtorch_lib}/c10_cuda.lib"'
+link_cmd += f' "{libtorch_lib}/libprotobuf.lib" "{libtorch_lib}/libprotobuf-lite.lib"'
+link_cmd += f' "{libtorch_lib}/cpuinfo.lib" "{libtorch_lib}/dnnl.lib"'
+link_cmd += f' "{libtorch_lib}/fbgemm.lib" "{libtorch_lib}/fmt.lib"'
+link_cmd += f' "{libtorch_lib}/kineto.lib" "{libtorch_lib}/XNNPACK.lib"'
+
+print(f"链接命令: {link_cmd}")
+
+# 执行链接
+print("开始链接...")
+try:
+    result = subprocess.run(link_cmd, shell=True, check=True, capture_output=True, text=True, encoding='utf-8', errors='ignore')
+    print("链接成功!")
+    print(result.stdout)
+except subprocess.CalledProcessError as e:
+    print(f"链接失败: {e.returncode}")
+    print(e.stdout)
+    print(e.stderr)
+    Exit(1)
+
+# 复制必要的DLL文件到bin目录
+print("\n复制必要的DLL文件到bin目录...")
+try:
+    # 复制LibTorch DLL文件
+    libtorch_dlls = [
+        "torch.dll", "torch_cpu.dll", "torch_cuda.dll", "c10.dll", "c10_cuda.dll"
+    ]
+    
+    for dll in libtorch_dlls:
+        src_path = os.path.join(libtorch_lib, dll)
+        if os.path.exists(src_path):
+            dest_path = os.path.join(bin_dir, dll)
+            import shutil
+            shutil.copy2(src_path, dest_path)
+            print(f"复制: {dll}")
+    
+    # 复制其他依赖的DLL文件
+    other_dlls = [
+        "asmjit.dll", "cpuinfo.dll", "fbgemm.dll", "fmt.dll", "libiomp5md.dll", "kineto.dll", "libprotoc.dll", "libprotobuf.dll", "uv.dll", "XNNPACK.dll"
+    ]
+    
+    for dll in other_dlls:
+        src_path = os.path.join(libtorch_lib, dll)
+        if os.path.exists(src_path):
+            dest_path = os.path.join(bin_dir, dll)
+            import shutil
+            shutil.copy2(src_path, dest_path)
+            print(f"复制: {dll}")
+    
+    # 复制CUDA DLL文件
+    cuda_dlls = [
+        "cudart64_12.dll", "cublas64_12.dll", "cublasLt64_12.dll", "curand64_10.dll", 
+        "cusolver64_11.dll", "cusparse64_12.dll", "cufft64_11.dll", "cudnn64_9.dll"
+    ]
+    
+    for dll in cuda_dlls:
+        src_path = os.path.join(cuda_lib, dll)
+        if os.path.exists(src_path):
+            dest_path = os.path.join(bin_dir, dll)
+            import shutil
+            shutil.copy2(src_path, dest_path)
+            print(f"复制: {dll}")
+    
+    print("DLL文件复制完成!")
+except Exception as e:
+    print(f"复制DLL文件时出错: {e}")
+
+# 显示编译完成时间
+print(f"\n=== 直接编译完成: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
+print(f"可执行文件位置: {target_exe}")

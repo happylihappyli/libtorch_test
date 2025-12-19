@@ -1,0 +1,49 @@
+[1766051758] === CUDA调试程序启动 ===
+[1766051758] 输出测试 - 程序启动
+[1766051758] CUDA Runtime版本: 12.6
+[1766051758] GPU数量: 1
+[1766051758] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766051758] 检查LibTorch CUDA库加载
+[1766051759] torch_cuda.dll 加载失败，错误码: 127
+[1766051759] c10_cuda.dll 加载成功
+[1766051759] 检查LibTorch CUDA
+[1766051759] LibTorch CUDA可用: 否
+[1766051759] 尝试获取LibTorch CUDA错误
+[1766051759] 创建CUDA设备成功
+[1766051759] 测试完成
+[1766064580] === CUDA调试程序启动 ===
+[1766064580] 输出测试 - 程序启动
+[1766064580] CUDA Runtime版本: 12.6
+[1766064580] GPU数量: 1
+[1766064580] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766064580] 检查LibTorch CUDA库加载
+[1766064582] torch_cuda.dll 加载成功
+[1766064582] c10_cuda.dll 加载成功
+[1766064582] 检查LibTorch CUDA
+[1766112707] === CUDA调试程序启动 ===
+[1766112707] 输出测试 - 程序启动
+[1766112707] CUDA Runtime版本: 12.6
+[1766112707] GPU数量: 1
+[1766112707] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766112707] 检查LibTorch CUDA库加载
+[1766112708] torch_cuda.dll 加载成功
+[1766112708] c10_cuda.dll 加载成功
+[1766112708] 检查LibTorch CUDA
+[1766123364] === CUDA调试程序启动 ===
+[1766123364] 输出测试 - 程序启动
+[1766123364] CUDA Runtime版本: 12.6
+[1766123364] GPU数量: 1
+[1766123364] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766123364] 检查LibTorch CUDA库加载
+[1766123364] torch_cuda.dll 加载成功
+[1766123364] c10_cuda.dll 加载成功
+[1766123364] 检查LibTorch CUDA
+[1766123399] === CUDA调试程序启动 ===
+[1766123399] 输出测试 - 程序启动
+[1766123399] CUDA Runtime版本: 12.6
+[1766123399] GPU数量: 1
+[1766123399] GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU
+[1766123399] 检查LibTorch CUDA库加载
+[1766123399] torch_cuda.dll 加载成功
+[1766123400] c10_cuda.dll 加载成功
+[1766123400] 检查LibTorch CUDA
